@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>売上報告</title>
+<meta name="robots" content="noindex, nofollow">
+<!-- ホーム画面のアイコン（iPhone） -->
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="売上報告">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<!-- ホーム画面のアイコン（Android）・ブラウザのタブ -->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="theme-color" content="#0017C1">
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #fff; }
+  iframe { display: block; border: 0; width: 100%; height: 100vh; height: 100dvh; }
+</style>
+</head>
+<body>
+<!-- ▼ 送信用URL（Apps Scriptの …/exec?k=… のURL）を、下の FORM_URL の '' の中に貼る -->
+<script>
+  const FORM_URL = '';
+  if (FORM_URL) {
+    const f = document.createElement('iframe');
+    f.src = FORM_URL;
+    f.title = '売上報告フォーム';
+    f.allow = 'camera';
+    document.body.appendChild(f);
+  } else {
+    document.body.innerHTML = '<p style="font-family:sans-serif;padding:24px">送信用URLが設定されていません。</p>';
+  }
+</script>
+</body>
+</html>
